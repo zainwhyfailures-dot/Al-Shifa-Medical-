@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Shifa Medical Store — Model Town, Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#153A2B;
+    --green-darker:#0F2C21;
+    --green-mid:#2C5A44;
+    --amber:#C1650E;
+    --amber-light:#E8A153;
+    --paper:#EEF1E6;
+    --paper-soft:#E4E9DA;
+    --white:#FBFAF5;
+    --ink:#16241C;
+    --ink-soft:#4B5C50;
+    --line:#C9D1BE;
+    --line-on-dark:rgba(251,250,245,0.22);
+    --radius:6px;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px;}
+  section{padding:88px 0;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    font-weight:500;
+    padding:14px 22px;
+    border-radius:3px;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:focus-visible{outline:2px solid var(--amber-light);outline-offset:3px;}
+  .btn-amber{background:var(--amber);color:var(--white);box-shadow:0 3px 0 #8f4a09;}
+  .btn-amber:hover{background:#D3710F;box-shadow:0 4px 0 #8f4a09;}
+  .btn-outline{background:transparent;border-color:var(--line-on-dark);color:var(--white);}
+  .btn-outline:hover{background:rgba(251,250,245,0.08);}
+  .btn-outline-dark{background:transparent;border-color:var(--ink);color:var(--ink);}
+  .btn-outline-dark:hover{background:rgba(22,36,28,0.06);}
+  .btn svg{width:16px;height:16px;}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(238,241,230,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:var(--wrap);margin:0 auto;
+  }
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);}
+  .logo-mark{
+    width:38px;height:38px;border-radius:8px;background:var(--green-deep);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .logo-mark span{font-family:'Fraunces',serif;color:var(--amber-light);font-size:19px;font-weight:600;}
+  .logo-text{line-height:1.15;}
+  .logo-text .name{font-family:'Fraunces',serif;font-weight:600;font-size:17.5px;display:block;}
+  .logo-text .sub{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .nav-links{display:flex;gap:34px;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    text-decoration:none;color:var(--ink);font-size:14.5px;font-weight:500;
+    position:relative;padding-bottom:3px;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--amber);
+    transition:width .2s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  .nav-phone{
+    font-family:'IBM Plex Mono',monospace;font-size:13.5px;text-decoration:none;
+    color:var(--ink);display:flex;align-items:center;gap:6px;
+  }
+  .nav-phone svg{width:15px;height:15px;}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .menu-toggle svg{width:24px;height:24px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:var(--green-deep);
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+    padding:100px 0 0;
+  }
+  .hero-pattern{
+    position:absolute;inset:0;opacity:0.05;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(251,250,245,0.9) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(251,250,245,0.9) 2px, transparent 2px);
+    background-size:64px 64px;
+    background-position:20px 0, 0 20px;
+    mask-image:radial-gradient(ellipse at 70% 30%, black 0%, transparent 70%);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:end;
+    position:relative;z-index:1;
+  }
+  .hero-eyebrow{color:var(--amber-light);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+  .hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--amber-light);}
+  .hero h1{
+    font-size:clamp(38px, 5.2vw, 64px);
+    line-height:1.04;
+    max-width:15ch;
+    margin-bottom:24px;
+  }
+  .hero p.lede{
+    font-size:17px;line-height:1.6;color:rgba(251,250,245,0.82);
+    max-width:46ch;margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px;}
+
+  .hero-card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:var(--radius);
+    padding:30px 26px 26px;
+    position:relative;
+    box-shadow:0 24px 48px rgba(0,0,0,0.28);
+  }
+  .hero-card::before, .hero-card::after{
+    content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;
+    background:var(--green-deep);border:1px solid rgba(0,0,0,0.15);
+  }
+  .hero-card::before{left:26px;}
+  .hero-card::after{right:26px;}
+  .hero-card-top{
+    border-top:2px dashed var(--amber);padding-top:16px;margin-top:2px;
+  }
+  .hero-card .card-title{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px;}
+  .hero-fact{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);gap:12px;}
+  .hero-fact:last-child{border-bottom:none;}
+  .hero-fact .label{font-size:14px;color:var(--ink-soft);}
+  .hero-fact .value{font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;text-align:right;}
+
+  /* ===== TRUST STRIP ===== */
+  .trust{
+    background:var(--amber);
+    color:var(--green-darker);
+    padding:0;
+  }
+  .trust-row{
+    display:flex;flex-wrap:wrap;
+    max-width:var(--wrap);margin:0 auto;padding:0 28px;
+  }
+  .trust-item{
+    flex:1 1 220px;
+    padding:20px 22px;
+    display:flex;align-items:center;gap:10px;
+    border-left:1px dashed rgba(21,58,43,0.35);
+  }
+  .trust-item:first-child{border-left:none;}
+  .trust-item svg{width:19px;height:19px;flex-shrink:0;}
+  .trust-item span{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;line-height:1.35;}
+
+  /* ===== SECTION HEADERS ===== */
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head .eyebrow{color:var(--amber);margin-bottom:12px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;}
+  .section-head p{color:var(--ink-soft);font-size:16px;line-height:1.6;margin-top:14px;}
+  .on-dark .section-head p{color:rgba(251,250,245,0.75);}
+  .on-dark .section-head h2{color:var(--white);}
+
+  /* ===== SERVICES ===== */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  .label-card{
+    --notch:var(--paper);
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 24px 26px;
+    position:relative;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .label-card::before,.label-card::after{
+    content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;
+    background:var(--notch);border:1px solid var(--line);
+  }
+  .label-card::before{left:22px;}
+  .label-card::after{right:22px;}
+  .label-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(21,58,43,0.12);}
+  .label-card-top{border-top:2px dashed var(--amber);padding-top:18px;}
+  .service-icon{
+    width:42px;height:42px;border-radius:8px;background:var(--paper-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--green-deep);
+  }
+  .service-icon svg{width:21px;height:21px;}
+  .label-card h3{font-size:19px;margin-bottom:9px;}
+  .label-card p{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ===== CATEGORIES ===== */
+  .categories{background:var(--paper-soft);}
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .cat-chip{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 18px;display:flex;flex-direction:column;gap:12px;
+    text-decoration:none;color:var(--ink);
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .cat-chip:hover{border-color:var(--amber);transform:translateY(-3px);}
+  .cat-chip svg{width:22px;height:22px;color:var(--amber);}
+  .cat-chip .cat-name{font-weight:600;font-size:14.5px;}
+  .cat-chip .cat-desc{font-size:12.5px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+
+  /* ===== ABOUT ===== */
+  .about{background:var(--green-deep);color:var(--white);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .about h2{color:var(--white);font-size:clamp(28px,3.4vw,38px);margin-bottom:20px;line-height:1.12;}
+  .about p{color:rgba(251,250,245,0.8);font-size:16px;line-height:1.7;margin-bottom:16px;}
+  .about-facts{--notch:var(--green-deep);}
+  .about-facts.label-card{background:var(--green-darker);border-color:var(--line-on-dark);}
+  .about-facts::before,.about-facts::after{background:var(--green-deep);border-color:var(--line-on-dark);}
+  .about-facts .label-card-top{border-top-color:var(--amber-light);}
+  .fact-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line-on-dark);}
+  .fact-row:last-child{border-bottom:none;}
+  .fact-row .label{font-size:13.5px;color:rgba(251,250,245,0.65);}
+  .fact-row .value{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;color:var(--amber-light);}
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .note{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:26px 22px;
+    position:relative;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:16.5px;
+    line-height:1.55;
+    box-shadow:0 6px 18px rgba(21,58,43,0.06);
+  }
+  .note:nth-child(2){transform:rotate(-0.6deg);}
+  .note:nth-child(1){transform:rotate(0.5deg);}
+  .note:nth-child(3){transform:rotate(-0.3deg);}
+  .note .quote-mark{
+    font-family:'Fraunces',serif;font-size:44px;color:var(--amber);line-height:1;
+    display:block;margin-bottom:6px;
+  }
+  .note .who{
+    margin-top:16px;font-family:'IBM Plex Mono',monospace;font-style:normal;
+    font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-soft);
+  }
+
+  /* ===== HOURS / CONTACT ===== */
+  .contact{background:var(--green-darker);color:var(--white);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .contact h2{color:var(--white);}
+  .contact-info-row{display:flex;gap:14px;margin:22px 0;align-items:flex-start;}
+  .contact-info-row svg{width:19px;height:19px;flex-shrink:0;margin-top:2px;color:var(--amber-light);}
+  .contact-info-row .t{font-size:15px;line-height:1.5;color:rgba(251,250,245,0.85);}
+  .contact-info-row .t strong{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(251,250,245,0.5);margin-bottom:4px;font-weight:500;}
+  .contact-ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
+  .emergency-note{
+    margin-top:26px;padding:14px 16px;border:1px dashed rgba(251,250,245,0.3);border-radius:4px;
+    font-size:13px;color:rgba(251,250,245,0.65);
+  }
+  .hours-card{--notch:var(--green-darker);background:var(--green-deep);border-color:var(--line-on-dark);}
+  .hours-card::before,.hours-card::after{background:var(--green-darker);border-color:var(--line-on-dark);}
+  .hours-card .label-card-top{border-top-color:var(--amber-light);}
+  .hours-card .card-title{color:rgba(251,250,245,0.55);}
+  .hours-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line-on-dark);}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row .d{font-size:14.5px;color:rgba(251,250,245,0.82);}
+  .hours-row .h{font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;color:var(--white);}
+
+  /* ===== FOOTER ===== */
+  footer{background:#0C2119;color:rgba(251,250,245,0.55);padding:44px 0 28px;}
+  .footer-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding-bottom:28px;border-bottom:1px solid rgba(251,250,245,0.1);margin-bottom:24px;}
+  .footer-links{display:flex;gap:26px;list-style:none;padding:0;margin:0;flex-wrap:wrap;}
+  .footer-links a{text-decoration:none;color:rgba(251,250,245,0.6);font-size:13.5px;}
+  .footer-links a:hover{color:var(--amber-light);}
+  .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;}
+  .disclaimer{max-width:640px;line-height:1.6;}
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:60;
+    width:56px;height:56px;border-radius:50%;
+    background:#1F8A50;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,0.25);
+  }
+  .wa-float svg{width:27px;height:27px;}
+  .wa-float::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    box-shadow:0 0 0 0 rgba(31,138,80,0.55);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(31,138,80,0.5);}
+    70%{box-shadow:0 0 0 14px rgba(31,138,80,0);}
+    100%{box-shadow:0 0 0 0 rgba(31,138,80,0);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .wa-float::after{animation:none;}
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 920px){
+    .hero-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .testimonials-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;gap:40px;}
+  }
+  @media (max-width: 720px){
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;background:var(--paper);
+      flex-direction:column;gap:0;border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .25s ease;
+    }
+    .nav-links.open{max-height:320px;}
+    .nav-links a{display:block;padding:14px 28px;border-top:1px solid var(--line);}
+    .nav-links a::after{display:none;}
+    .menu-toggle{display:block;}
+    .nav-phone{display:none;}
+    section{padding:64px 0;}
+    .services-grid{grid-template-columns:1fr;}
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-item{border-left:none;border-top:1px dashed rgba(21,58,43,0.35);}
+    .trust-item:first-child{border-top:none;}
+    .footer-top{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="logo">
+      <div class="logo-mark"><span>℞</span></div>
+      <div class="logo-text">
+        <span class="name">Al-Shifa</span>
+        <span class="sub">Medical Store</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Visit &amp; Hours</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+924235210098">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2 1.3a11 11 0 0 0 5.7 5.7L14 14l5 2v3c0 .6-.4 1-1 1C10 20 4 14 4 5Z"/></svg>
+        042-3521-0098
+      </a>
+      <a class="btn btn-amber" href="#contact">Order Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-eyebrow eyebrow"><span class="dot"></span>Reg. No. PH-4471 · Licensed Pharmacy</div>
+        <h1>Medicine for every hour of the day.</h1>
+        <p class="lede">Al-Shifa Medical Store has been Model Town's neighbourhood chemist since 1998 — a licensed pharmacist behind the counter, free delivery down the block, and the lights on till midnight.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-amber" href="https://wa.me/924235210098" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5c0-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+            Order on WhatsApp
+          </a>
+          <a class="btn btn-outline" href="#contact">Upload Prescription</a>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="hero-card-top card-title">Quick Facts — Al-Shifa</div>
+        <div class="hero-fact"><span class="label">Open today</span><span class="value">8:00 AM – 12:00 AM</span></div>
+        <div class="hero-fact"><span class="label">Free delivery radius</span><span class="value">3 KM</span></div>
+        <div class="hero-fact"><span class="label">Pharmacist on duty</span><span class="value">Dr. A. Rasheed, Pharm-D</span></div>
+        <div class="hero-fact"><span class="label">Serving Model Town since</span><span class="value">1998</span></div>
+      </div>
+    </div>
+    <div style="height:70px"></div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust">
+    <div class="trust-row">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><circle cx="12" cy="12" r="9"/></svg>
+        <span>Pharmacist on duty, 8am–12am</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+        <span>Free delivery within 3km</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.4-9.5-8.8C.7 8.6 2.4 5 6 5c2 0 3.3 1 4 2 .7-1 2-2 4-2 3.6 0 5.3 3.6 3.5 7.2C19 16.6 12 21 12 21Z"/></svg>
+        <span>Walk-in BP &amp; sugar checks</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg>
+        <span>Third generation, since 1998</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">What We Do</div>
+        <h2>More than a medicine counter.</h2>
+        <p>Everything a household needs to stay stocked and looked after, handled by people who know your name.</p>
+      </div>
+      <div class="services-grid">
+
+        <div class="label-card reveal">
+          <div class="label-card-top">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 15 15 9M6.5 3.5l14 14a4 4 0 1 1-5.7 5.7l-14-14a4 4 0 0 1 5.7-5.7Z"/></svg>
+            </div>
+            <h3>Prescription filling</h3>
+            <p>Bring your doctor's script or send a photo on WhatsApp — it's ready before your tea's gone cold.</p>
+          </div>
+        </div>
+
+        <div class="label-card reveal">
+          <div class="label-card-top">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+            </div>
+            <h3>Home delivery</h3>
+            <p>Free within 3km, same-hour for urgent orders. Pay cash or card right at your door.</p>
+          </div>
+        </div>
+
+        <div class="label-card reveal">
+          <div class="label-card-top">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg>
+            </div>
+            <h3>BP &amp; sugar checks</h3>
+            <p>Walk in any afternoon for a free reading at the counter. No appointment, no charge.</p>
+          </div>
+        </div>
+
+        <div class="label-card reveal">
+          <div class="label-card-top">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+            </div>
+            <h3>Mother &amp; baby care</h3>
+            <p>Formula, diapers, and prenatal vitamins — always on the shelf, never out of stock.</p>
+          </div>
+        </div>
+
+        <div class="label-card reveal">
+          <div class="label-card-top">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Vitamins &amp; supplements</h3>
+            <p>Genuine stock only — every batch checked against DRAP registration before it hits the shelf.</p>
+          </div>
+        </div>
+
+        <div class="label-card reveal">
+          <div class="label-card-top">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 1 16 0 8 8 0 0 1-16 0Z"/><path d="M9 12h6M12 9v6"/></svg>
+            </div>
+            <h3>First aid &amp; surgical</h3>
+            <p>Dressings, braces, nebulisers, and equipment rental for care at home.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories" class="categories">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Browse the Shelves</div>
+        <h2>Shop by category.</h2>
+        <p>Call, WhatsApp, or walk in — here's what's stocked and ready.</p>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-chip reveal" href="https://wa.me/924235210098" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 15 15 9M6.5 3.5l14 14a4 4 0 1 1-5.7 5.7l-14-14a4 4 0 0 1 5.7-5.7Z"/></svg>
+          <span class="cat-name">Pain Relief</span>
+          <span class="cat-desc">tablets · gels · sprays</span>
+        </a>
+        <a class="cat-chip reveal" href="https://wa.me/924235210098" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 3 5 6.5 5 9.5A5 5 0 0 1 7 12.5C7 9.5 9 6 12 3Z"/></svg>
+          <span class="cat-name">Cold &amp; Flu</span>
+          <span class="cat-desc">syrups · lozenges</span>
+        </a>
+        <a class="cat-chip reveal" href="https://wa.me/924235210098" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="cat-name">Diabetes Care</span>
+          <span class="cat-desc">strips · insulin · meters</span>
+        </a>
+        <a class="cat-chip reveal" href="https://wa.me/924235210098" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M9 12h6"/></svg>
+          <span class="cat-name">Skin &amp; Derma</span>
+          <span class="cat-desc">creams · sunblock</span>
+        </a>
+        <a class="cat-chip reveal" href="https://wa.me/924235210098" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-9.5-8.8C.7 8.6 2.4 5 6 5c2 0 3.3 1 4 2 .7-1 2-2 4-2 3.6 0 5.3 3.6 3.5 7.2C19 16.6 12 21 12 21Z"/></svg>
+          <span class="cat-name">Vitamins</span>
+          <span class="cat-desc">multi · iron · calcium</span>
+        </a>
+        <a class="cat-chip reveal" href="https://wa.me/924235210098" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+          <span class="cat-name">Baby Care</span>
+          <span class="cat-desc">formula · diapers</span>
+        </a>
+        <a class="cat-chip reveal" href="https://wa.me/924235210098" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg>
+          <span class="cat-name">Elderly Care</span>
+          <span class="cat-desc">mobility · monitors</span>
+        </a>
+        <a class="cat-chip reveal" href="https://wa.me/924235210098" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 1 16 0 8 8 0 0 1-16 0Z"/><path d="M9 12h6M12 9v6"/></svg>
+          <span class="cat-name">Surgical</span>
+          <span class="cat-desc">dressings · braces</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="eyebrow" style="color:var(--amber-light);margin-bottom:14px;">Our Story</div>
+        <h2>Started with two shelves. Still run the same way.</h2>
+        <p>Hakim Abdul Rasheed opened Al-Shifa in 1998 as a two-shelf counter on Model Town's main road, filling scripts for neighbours he knew by name. His grandson, now a licensed Pharm-D, runs the counter today — same street, same care, a lot more shelves.</p>
+        <p>Every box that comes through the door is checked against DRAP registration before it's sold. If we wouldn't give it to our own family, it doesn't go on the shelf.</p>
+      </div>
+      <div class="hero-card about-facts label-card reveal">
+        <div class="label-card-top card-title">Al-Shifa, By the Numbers</div>
+        <div class="fact-row"><span class="label">Founded</span><span class="value">1998</span></div>
+        <div class="fact-row"><span class="label">Prescriptions filled</span><span class="value">25,000+</span></div>
+        <div class="fact-row"><span class="label">Licensed pharmacists on staff</span><span class="value">3</span></div>
+        <div class="fact-row"><span class="label">Average delivery time</span><span class="value">22 min</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">From the Neighbourhood</div>
+        <h2>What Model Town says.</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="note reveal">
+          <span class="quote-mark">"</span>
+          Called at 11pm for my father's heart medicine — it was at our door in twenty minutes.
+          <div class="who">— Sana, Model Town</div>
+        </div>
+        <div class="note reveal">
+          <span class="quote-mark">"</span>
+          The only place that actually sits down and explains what the doctor's handwriting says.
+          <div class="who">— Bilal, Faisal Town</div>
+        </div>
+        <div class="note reveal">
+          <span class="quote-mark">"</span>
+          Free sugar test every Friday afternoon. My mother hasn't missed one in two years.
+          <div class="who">— Rukhsana, Garden Town</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <div class="eyebrow" style="color:var(--amber-light);margin-bottom:14px;">Visit or Order</div>
+        <h2>Come by, call, or send a message.</h2>
+
+        <div class="contact-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div class="t"><strong>Address</strong>14-B Main Boulevard, Model Town, Lahore</div>
+        </div>
+        <div class="contact-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2 1.3a11 11 0 0 0 5.7 5.7L14 14l5 2v3c0 .6-.4 1-1 1C10 20 4 14 4 5Z"/></svg>
+          <div class="t"><strong>Phone</strong>+92 42 3521 0098</div>
+        </div>
+        <div class="contact-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <div class="t"><strong>WhatsApp Orders</strong>Send a photo of your prescription anytime</div>
+        </div>
+
+        <div class="contact-ctas">
+          <a class="btn btn-amber" href="https://wa.me/924235210098" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5c0-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+            Message on WhatsApp
+          </a>
+          <a class="btn btn-outline" href="tel:+924235210098">Call the Counter</a>
+        </div>
+
+        <div class="emergency-note">
+          For life-threatening emergencies, call <strong style="color:rgba(251,250,245,0.9);">1122</strong> — Punjab Emergency Service — before contacting us.
+        </div>
+      </div>
+
+      <div class="hero-card hours-card label-card reveal">
+        <div class="label-card-top card-title">Store Hours</div>
+        <div class="hours-row"><span class="d">Monday – Saturday</span><span class="h">8:00 AM – 12:00 AM</span></div>
+        <div class="hours-row"><span class="d">Sunday</span><span class="h">9:00 AM – 11:00 PM</span></div>
+        <div class="hours-row"><span class="d">Emergency line</span><span class="h">24 hours</span></div>
+        <div class="hours-row"><span class="d">Home delivery cut-off</span><span class="h">11:30 PM</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#top" class="logo" style="color:rgba(251,250,245,0.85);">
+        <div class="logo-mark" style="background:var(--amber);"><span style="color:var(--green-darker);">℞</span></div>
+        <div class="logo-text">
+          <span class="name" style="color:rgba(251,250,245,0.9);">Al-Shifa</span>
+          <span class="sub" style="color:rgba(251,250,245,0.45);">Medical Store</span>
+        </div>
+      </a>
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Visit &amp; Hours</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p class="disclaimer">Al-Shifa Medical Store is a licensed retail pharmacy (DRAP Reg. No. PH-4471). Always consult a physician before starting any new medication.</p>
+      <p>© 1998–2026 Al-Shifa Medical Store, Model Town, Lahore.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/924235210098" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5c0-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+</a>
+
+<script>
+  // mobile nav toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
